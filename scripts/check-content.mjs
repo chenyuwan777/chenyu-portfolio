@@ -32,8 +32,8 @@ for (const item of projects) {
       checkPath(view.file, item.id+' figure')
     }
   }
-  if (item.media) {
-    for (const key of ['src', 'poster', 'captions']) checkPath(item.media[key], item.id+' '+key)
+  for (const media of [...(item.demonstrations || []), ...(item.media ? [item.media] : [])]) {
+    for (const key of ['src', 'poster', 'captions']) checkPath(media[key], item.id+' '+key)
   }
   checkResources(item.resources, item.id)
 }

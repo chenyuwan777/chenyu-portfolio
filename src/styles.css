@@ -274,3 +274,29 @@ section[id], #main-content { scroll-margin-top: 85px; }
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
+
+.home-feature { margin-top: clamp(1.8rem, 4vw, 3.5rem); }
+.featured-project { grid-column: 1 / -1; display: grid; grid-template-columns: 1.28fr 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--tint); }
+.featured-image { position: relative; display: block; overflow: hidden; background: #142331; }
+.featured-image img { width: 100%; height: 100%; min-height: 215px; object-fit: cover; }
+.featured-play { position: absolute; bottom: 1rem; left: 1rem; display: flex; align-items: center; gap: .5rem; border-radius: 2rem; background: #15232bec; color: white; padding: .55rem .9rem; font-size: .85rem; }
+.featured-copy { align-self: center; padding: clamp(1.4rem, 4vw, 3.3rem); }
+.featured-copy h2 { margin: .6rem 0 .8rem; max-width: 17ch; font-size: clamp(1.6rem, 3.4vw, 3rem); line-height: 1.08; letter-spacing: -.045em; }
+.featured-copy > p:not(.eyebrow) { color: var(--muted); line-height: 1.55; }
+.featured-copy .text-link { margin-top: 1rem; }
+.featured-project a:focus-visible { outline-offset: -3px; }
+.demo-gallery { margin-top: 2rem; scroll-margin-top: 6rem; }
+.demo-toolbar, .demo-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.demo-toolbar { justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.demo-toolbar h2 { font-size: 1.55rem; letter-spacing: -.03em; }
+.demo-picker button { color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: .46rem .85rem; border-radius: 99px; font-size: .9rem; }
+.demo-picker button[aria-pressed="true"] { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }
+.demo-gallery .project-media { background: var(--surface); }
+.demo-gallery video { height: auto; aspect-ratio: 16 / 9; max-height: min(62vh, 600px); object-fit: contain; }
+.team-credit p { color: var(--muted); margin-top: .4rem; }
+@media(max-width: 700px) {
+  .featured-project { grid-template-columns: 1fr; }
+  .featured-image img { min-height: 0; aspect-ratio: 16 / 9; }
+  .demo-picker { gap: .32rem; }
+  .demo-picker button { padding: .47rem .66rem; }
+}

@@ -3,6 +3,34 @@
 
 export const projects = [
   {
+    id: 'booster-k1-jump',
+    featured: true,
+    title: 'A Siuuu jump on the Booster K1',
+    field: 'CS 498 Robotics · Team 13',
+    group: 'Robotics',
+    thumbnail: 'media/booster-hardware.webp',
+    imageAlt: 'A tethered Booster K1 humanoid performing the jump in the lab.',
+    summary: 'Our team taught a humanoid to perform a celebration jump and land upright. I worked on getting the trained policy from simulation onto the robot.',
+    detailIntro: 'A celebration jump lasts a fraction of a second. Our team had to coordinate the arm gesture, takeoff, and landing on a Booster K1. My role was hardware deployment and integration.',
+    technologies: ['MuJoCo', 'ONNX', 'PyTorch', 'Booster K1'],
+    approach: 'Eight arm joints follow a timed gesture. A policy trained with PPO controls twelve leg joints and two head joints at 50 Hz. We evaluated takeoff, commanded height, and balance after landing as separate outcomes.',
+    contributions: [
+      'Exported trained policies to ONNX and checked that the deployment runtime supplied the observation history and joint actions in the order the policy expected.',
+      'Tested the exported policy in a second K1 simulator and compared jumps under training and deployment torque limits.',
+      'Worked on hardware integration, deployment debugging, and tethered testing with my teammates.',
+    ],
+    results: [
+      { value: '76 / 79', label: 'V8 randomized simulation trials met every jump and recovery criterion. Three missed the height tolerance.' },
+      { value: '4.90 cm', label: 'mean center-of-mass rise in that simulation evaluation, with a mean airborne time of 0.157 seconds' },
+    ],
+    resources: { extras: [{ label: 'Team poster (PDF)', url: 'media/booster-team-poster.pdf' }] },
+    demonstrations: [
+      { kind: 'video', label: 'Overview', src: 'media/booster-overview.mp4', poster: 'media/booster-overview.webp', title: 'From simulation to the lab', description: 'The team’s short film pairs a simulated jump with footage of the tethered K1 taking off and landing.' },
+      { kind: 'video', label: 'Hardware', src: 'media/booster-hardware.mp4', poster: 'media/booster-hardware.webp', title: 'Tethered hardware recording', description: 'Watch the physical K1 at normal speed. The support tether is visible throughout the recording.' },
+      { kind: 'video', label: 'Local simulation', src: 'media/booster-replay.mp4', poster: 'media/booster-replay.webp', title: 'Local MuJoCo replay · V6', description: 'A fresh run of the exported V6 policy with a 3 cm command. Its center of mass rose 2.27 cm, both feet left the ground for 0.08 seconds, and the robot finished standing.' },
+    ],
+  },
+  {
     id: 'simreadybench',
     title: 'SimReadyBench',
     field: 'Embodied AI',

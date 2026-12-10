@@ -5,8 +5,10 @@ import { experience } from '../data/experience.js'
 import { projects } from '../data/projects.js'
 import { pageUrl, resourceUrl, projectUrl } from '../lib/urls.js'
 import { CvLink, Profiles, ResourceLinks } from './Resources.jsx'
+import FeaturedProject from './FeaturedProject.jsx'
 import ModelFigure from './ModelFigure.jsx'
 
+const featuredProject = projects.find(project => project.featured)
 const focusProject = projects.find(project => project.id === profile.research.projectId)
 
 function Avatar() {
@@ -49,6 +51,7 @@ export default function Home() {
         {focusProject?.figure && <ModelFigure figure={focusProject.figure} href={projectUrl(focusProject.id)} priority/>}
       </div>
     </section>
+    {featuredProject && <div className="shell home-feature"><FeaturedProject project={featuredProject}/></div>}
     <div className="shell home-background">
       <Education/>
       <section className="home-research"><h2>Current research</h2><h3>{profile.research.title}</h3>

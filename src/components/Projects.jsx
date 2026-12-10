@@ -1,3 +1,4 @@
+import FeaturedProject from './FeaturedProject.jsx'
 import { useState } from 'react'
 import { BookOpen, Image as ImageIcon } from 'lucide-react'
 import { projects } from '../data/projects.js'
@@ -23,7 +24,7 @@ export default function Projects() {
       </header>
       <p role="status" className="sr-only">{visible.length} projects shown</p>
       <div className="project-grid grid sm:grid-cols-2">
-        {visible.map(project => <article className="project-card" key={project.id}>
+        {visible.map(project => project.featured ? <FeaturedProject key={project.id} project={project}/> : <article className="project-card" key={project.id}>
             <div className="card-art"><ProjectImage project={project}/></div>
             <div className="card-copy">
               <div className="card-meta"><span>{project.field}</span>{project.placeholder && <span className="placeholder-tag">Project placeholder</span>}</div>
