@@ -97,6 +97,15 @@ export function ExperiencePage() {
             {item.highlights?.length > 0 && <ul className="contributions career-highlights">{item.highlights.map(point => <li key={point}>{point}</li>)}</ul>}
           </article></li>)}</ol>
       </section>)}
+      {featuredProject && <section className="career-group">
+        <h2>Robotics project</h2>
+        <ol className="experience-list"><li><article>
+          <p className="entry-meta">{featuredProject.field}</p>
+          <h3>{featuredProject.title}</h3>
+          <p className="experience-description">{featuredProject.summary}</p>
+          <a className="text-link" href={projectUrl(featuredProject.id)}>View project and demos <ArrowUpRight size={15}/></a>
+        </article></li></ol>
+      </section>}
     </div><aside className="career-aside">
       <Education/>
       <section className="skill-list"><h2>Technical skills</h2><dl>{profile.skills.map(group =>

@@ -37,16 +37,4 @@ export const experience = [
       'Used SHAP to identify which features contributed most to elevated risk scores and recommended changes to improve hardware design and product reliability.',
     ],
   },
-  {
-    period: 'Jun – Jul 2025',
-    category: 'Industry',
-    role: 'Quantitative Risk Control Intern',
-    organization: 'Beijing Zhongguancun Bank',
-    location: 'Beijing, China',
-    description: 'I compared XGBoost, LightGBM, and decision tree models for predicting loan defaults using 145,000 anonymized borrower records.',
-    highlights: [
-      'Joined borrower, loan, and repayment records in SQL, imputed missing values, flagged outliers, engineered features, and tuned hyperparameters with grid search.',
-      'Achieved a ROC-AUC of 0.77 and a Kolmogorov–Smirnov (KS) statistic of 0.28 on held-out data. Presented feature importance and model trade-offs to the risk management team.',
-    ],
-  },
 ]
